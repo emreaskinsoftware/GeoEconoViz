@@ -14,8 +14,8 @@
 import { INDICATORS } from '../indicators.js';
 import { sparkline, renderSeries, countUp } from './chart.js';
 
-const FLAG = (iso2) => `https://flagcdn.com/w160/${iso2.toLowerCase()}.png`;
-const FLAG_SM = (iso2) => `https://flagcdn.com/w40/${iso2.toLowerCase()}.png`;
+const FLAG = (iso2) => `./app/flags/${iso2.toLowerCase()}.svg`;
+const FLAG_SM = (iso2) => `./app/flags/${iso2.toLowerCase()}.svg`;
 
 /**
  * Serideki o yılın kaydı; yoksa en yakın önceki kayda düşer.

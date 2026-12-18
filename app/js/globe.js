@@ -17,7 +17,7 @@ const GEOJSON_URL = './data/countries.geo.json';
 /** GeoJSON kimliği ile Dünya Bankası kodunun ayrıldığı tek yer. */
 const ISO_ALIAS = { 'CS-KM': 'XKX' };
 
-const PLATE = '#101410';        // kürenin çevresi: uzay
+const PLATE = '#081222';        // kürenin çevresi: uzay
 const OCEAN_FLAT = '#ccd6d9';   // kabartma kapalıyken kağıt haritası okyanusu
 const BORDER = 'rgba(27, 33, 25, 0.45)';
 const NO_DATA = '#b9beb3';
@@ -50,7 +50,8 @@ export async function createGlobe(container, handlers = {}) {
     shouldAnimate: false,
     // Cesium varsayılanı yüksek yoğunluklu ekranlarda 1x çizer; küre sınırlı bir
     // plaka içinde olduğu için tam çözünürlük ucuz ve sınırlar belirgin çıkıyor.
-    useBrowserRecommendedResolution: false,
+    useBrowserRecommendedResolution: true,
+    targetFrameRate: 40,
     contextOptions: { webgl: { powerPreference: 'high-performance' } },
   });
 
@@ -379,15 +380,15 @@ export async function createGlobe(container, handlers = {}) {
   /** Açılış: uzaktan gelip yerine oturur. */
   function introFlight() {
     if (reduceMotion) {
-      camera.setView({ destination: Cesium.Cartesian3.fromDegrees(20, 25, 2.0e7) });
+      camera.setView({ destination: Cesium.Cartesian3.fromDegrees(20, 25, 1.29e7) });
       startSpin();
       return Promise.resolve();
     }
-    camera.setView({ destination: Cesium.Cartesian3.fromDegrees(20, 25, 5.6e7) });
+    camera.setView({ destination: Cesium.Cartesian3.fromDegrees(20, 25, 3.4e7) });
     return new Promise((resolve) => {
       camera.flyTo({
-        destination: Cesium.Cartesian3.fromDegrees(20, 25, 2.0e7),
-        duration: 2.0,
+        destination: Cesium.Cartesian3.fromDegrees(20, 25, 1.29e7),
+        duration: 1.3,
         easingFunction: Cesium.EasingFunction.QUADRATIC_OUT,
         complete: () => { startSpin(); resolve(); },
       });

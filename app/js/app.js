@@ -444,7 +444,7 @@ function createPeek({ onOpen }) {
   return {
     show(country, text) {
       if (country.iso2) {
-        flag.src = `https://flagcdn.com/w40/${country.iso2.toLowerCase()}.png`;
+        flag.src = `./app/flags/${country.iso2.toLowerCase()}.svg`;
         flag.hidden = false;
       } else {
         flag.hidden = true;

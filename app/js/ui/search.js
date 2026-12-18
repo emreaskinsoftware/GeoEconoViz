@@ -17,7 +17,7 @@ export function fold(text) {
     .replace(/[̀-ͯ]/g, '');
 }
 
-const FLAG = (iso2) => `https://flagcdn.com/w40/${iso2.toLowerCase()}.png`;
+const FLAG = (iso2) => `./app/flags/${iso2.toLowerCase()}.svg`;
 const LIMIT = 8;
 
 export function createSearch(root, { countries, onPick }) {

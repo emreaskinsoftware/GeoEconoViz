@@ -1,0 +1,25 @@
+
+/* Deniz atlası */
+:root{
+ --paper:#0a1725;--paper-2:#162d41;--card:#112234;--card-2:#16293b;
+ --ink-1:#f3f8ff;--ink-2:#cedeef;--ink-3:#a6baca;--rule:#355267;--rule-soft:#253c52;
+ --plate:#081222;--plate-edge:#29445c;--on-plate:#f7fcff;--on-plate-2:#bcc8da;
+ --data-key:#5ee6bb;--data-key-soft:#5ee6bb19;--data-key-line:#5ee6bb77;
+ --compare:#f4b65c;--compare-soft:#f4b65c20;--compare-line:#f4b65c70;--r-lg:15px;
+}
+.shell{background:radial-gradient(ellipse at 52% 70%,#103958,transparent 72%)}
+.topbar{background:transparent}
+.topbar .wordmark-text{letter-spacing:-.05em;font-weight:800}
+.wordmark-text b{color:var(--data-key);font-weight:600}
+#globe::after{background:radial-gradient(closest-side,transparent 65%,#0d385235 94%,transparent 120%);box-shadow:inset 0 0 90px #00071455}
+#globe::before{content:"";position:absolute;z-index:1;inset:4%;border:1px solid #81c6ed24;border-radius:50%;pointer-events:none;aspect-ratio:1;max-height:91%;max-width:91%;margin:auto;box-shadow:0 0 0 10px #5be1f008,0 0 0 28px #667acc09}
+.atlas-stamp{position:absolute;inset:21px auto auto 22px;pointer-events:none;z-index:2;color:#7ceec3;font:11px var(--face-num);letter-spacing:.19em;display:flex;align-items:center;gap:9px}
+.atlas-stamp:before{content:"";width:21px;height:1px;background:currentColor}
+.rail .rail-head{border-bottom:1px solid var(--rule)}
+.search-field{background:var(--card);border-radius:9px}
+.timeline{border-left:3px solid var(--data-key)}
+.shell [aria-pressed=true]:not(.panel-toggle),.shell [aria-selected=true]{background:#4ddfba;color:#0c2333}
+.shell button:focus-visible{outline:2px solid #f3b241;outline-offset:-2px}
+@media(prefers-reduced-motion:no-preference){.atlas-stamp{animation:arrival .8s ease-out both}@keyframes arrival{from{opacity:0;translate:0 -10px}}}
+@media(max-width:700px){.atlas-stamp{display:none}}
+.topbar .search,.topbar .search-field,.timeline .scrub{min-width:0}.topbar .search #search-input{width:100%;min-width:0}@media(max-width:460px){.timeline.pane{gap:4px;padding-inline:9px}.topbar .topbar-actions{gap:1px}.topbar .search-field{padding-inline:6px}.topbar .wordmark{display:none}}

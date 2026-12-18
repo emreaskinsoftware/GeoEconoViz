@@ -12,7 +12,7 @@
  *    yakın satırlar animasyona sokuluyor.
  */
 
-const FLAG = (iso2) => `https://flagcdn.com/w40/${iso2.toLowerCase()}.png`;
+const FLAG = (iso2) => `./app/flags/${iso2.toLowerCase()}.svg`;
 
 export function createRanking(root, { onSelect }) {
   const list = root.querySelector('.rank-list');
